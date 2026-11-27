@@ -191,7 +191,7 @@
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <button onclick="copyServerIP()" class="px-5 py-3 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>IP: <strong class="font-mono text-white">rocasmp.play-mc.com</strong> (1.21.11+)</span>
+              <span>IP: <strong class="font-mono text-white">rocasmp.play-mc.fun</strong> (1.21.11+)</span>
             </button>
           </div>
         </div>
@@ -406,7 +406,7 @@
       </div>
       <div class="flex items-center gap-4">
         <button onclick="copyServerIP()" class="hover:text-white transition-colors cursor-pointer">
-          Sunucu IP: <strong class="text-emerald-400 font-mono">rocasmp.play-mc.com</strong> <span class="text-slate-500">(1.21.11+)</span>
+          Sunucu IP: <strong class="text-emerald-400 font-mono">rocasmp.play-mc.fun</strong> <span class="text-slate-500">(1.21.11+)</span>
         </button>
         <span>Kurucu: <strong class="text-amber-400">MCxRoca</strong></span>
       </div>
@@ -543,14 +543,14 @@
 
     // Sunucu IP Kopyalama
     window.copyServerIP = function() {
-      const ip = 'rocasmp.play-mc.com';
+      const ip = 'rocasmp.play-mc.fun';
       const tempInput = document.createElement('input');
       tempInput.value = ip;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
-      showToast('Sunucu IP adresi kopyalandı: rocasmp.play-mc.com (1.21.11+)', 'success');
+      showToast('Sunucu IP adresi kopyalandı: rocasmp.play-mc.fun (1.21.11+)', 'success');
     };
 
     function isOwnerAccount(username) {
@@ -847,7 +847,7 @@
       document.getElementById('confirm-vip-desc').innerHTML = `
         <strong class="text-white">${pkg.name}</strong> paketini <strong class="text-amber-400">${pkg.price} Kredi</strong> karşılığında satın almak üzeresiniz.
         <br/><br/>
-        <span class="text-xs text-slate-400">Satın aldıktan sonra <strong>rocasmp.play-mc.com</strong> sunucusuna giriş yaptığınızda kurucu <strong class="text-amber-400">MCxRoca</strong> panelden VIP yetkinizi aktif edecektir.</span>
+        <span class="text-xs text-slate-400">Satın aldıktan sonra <strong>rocasmp.play-mc.fun</strong> sunucusuna giriş yaptığınızda kurucu <strong class="text-amber-400">MCxRoca</strong> panelden VIP yetkinizi aktif edecektir.</span>
       `;
       document.getElementById('confirm-vip-modal').classList.remove('hidden');
       document.getElementById('confirm-vip-btn').onclick = () => executeVipPurchase(pkg);
@@ -877,7 +877,7 @@
 
       const banner = document.getElementById('purchase-alert-banner');
       document.getElementById('purchase-alert-text').innerHTML = `
-        <strong>${currentUser.username}</strong>, <span class="text-amber-400 font-bold">${pkg.name}</span> paketini başarıyla satın aldı! Şimdi <strong>rocasmp.play-mc.com</strong> (1.21.11+) sunucusuna giriş yapın; kurucu <span class="text-amber-400 font-bold">MCxRoca</span> panelden VIP durumunuzu görüp aktif edecektir.
+        <strong>${currentUser.username}</strong>, <span class="text-amber-400 font-bold">${pkg.name}</span> paketini başarıyla satın aldı! Şimdi <strong>rocasmp.play-mc.fun</strong> (1.21.11+) sunucusuna giriş yapın; kurucu <span class="text-amber-400 font-bold">MCxRoca</span> panelden VIP durumunuzu görüp aktif edecektir.
       `;
       banner.classList.remove('hidden');
       banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
