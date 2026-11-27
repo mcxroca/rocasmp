@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ʀᴏᴄᴀꜱᴍᴘ | Resmi Mağaza & Kredi Portalı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            card: '#111827',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.07), transparent 35%);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.22);
+    }
+    .gold-glow:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 32px -10px rgba(245, 158, 11, 0.28);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Bildirim Alanı -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Üst Navigasyon Çubuğu -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo & Sunucu IP -->
+      <div class="flex items-center gap-4">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-emerald-200 to-emerald-400 bg-clip-text text-transparent">ʀᴏᴄᴀꜱᴍᴘ</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">1.21.11+</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">Resmi VIP Mağazası & Kredi Sistemi</p>
+          </div>
+        </a>
+
+        <!-- Sunucu IP Kopyala Butonu -->
+        <button onclick="copyServerIP()" class="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 transition-all cursor-pointer" title="Sunucu IP Adresini Kopyala">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="server-ip-text" class="font-mono font-semibold text-white">rocasmp.play-mc.com</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sağ Kullanıcı Alanı -->
+      <div class="flex items-center gap-3">
+        <!-- Giriş Yapılmamış Durum -->
+        <div id="guest-actions" class="flex items-center gap-2.5">
+          <button onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+            Giriş Yap
+          </button>
+          <button onclick="openAuthModal('register')" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 shadow-lg shadow-emerald-500/20 transition-all">
+            Kayıt Ol
+          </button>
+        </div>
+
+        <!-- Giriş Yapılmış Kullanıcı Bilgisi -->
+        <div id="user-profile-bar" class="hidden flex items-center gap-3">
+          <!-- Kredi Göstergesi -->
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <span class="text-amber-400 text-base">🪙</span>
+            <div class="flex flex-col">
+              <span class="text-[10px] uppercase tracking-wider text-amber-300/70 font-bold leading-none">Bakiye</span>
+              <span id="header-credits" class="text-sm font-black text-amber-400 leading-tight">0 Kredi</span>
+            </div>
+          </div>
+
+          <!-- Oyuncu Profil Kartı -->
+          <div class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
+            <img id="header-avatar" src="https://mc-heads.net/avatar/Steve/64" alt="MC Kafa" class="w-9 h-9 rounded-lg shadow-md bg-slate-800 object-cover" onerror="this.src='https://placehold.co/64x64/1f2937/10b981?text=MC'" />
+            <div class="hidden sm:flex flex-col text-left">
+              <div class="flex items-center gap-1.5">
+                <span id="header-username" class="text-sm font-bold text-white leading-tight">Oyuncu</span>
+                <span id="header-role-badge" class="hidden px-1.5 py-0.5 rounded text-[10px] font-black bg-amber-500 text-slate-950 uppercase">KURUCU</span>
+              </div>
+              <span id="header-vip-status" class="text-[11px] font-medium text-emerald-400 leading-tight">Üye</span>
+            </div>
+          </div>
+
+          <!-- Çıkış Butonu -->
+          <button onclick="logoutUser()" class="p-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all" title="Çıkış Yap">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Satın Alım Sonrası Bilgilendirme Bannerı (Gizli Başlar) -->
+    <div id="purchase-alert-banner" class="hidden glass-card rounded-2xl p-5 border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-950/80 via-slate-900/90 to-amber-950/60 shadow-2xl shadow-emerald-500/10">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-2xl shrink-0">
+            🎉
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-300">VIP Satın Alımı Başarılı! Oyuna Giriş Yapın</h3>
+            <p id="purchase-alert-text" class="text-sm text-slate-200 mt-1 leading-relaxed">
+              VIP paketiniz hesabınıza tanımlandı. Şimdi <strong>rocasmp.play-mc.com</strong> (1.21.11+) adresinden oyuna giriş yapın; kurucu <span class="text-amber-400 font-bold">MCxRoca</span> panelden VIP durumunuzu görüp oyun içi yetkinizi aktif edecektir.
+            </p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('purchase-alert-banner').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white shrink-0 transition-all">
+          Anladım
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Banner & Durum Özeti -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-white/10">
+      <div class="absolute -right-16 -top-16 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+            <span>⚡</span> E-Postasız Hızlı Kayıt • Anında Kredi Transferi
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            RocaSMP Dünyasında <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent">Ayrıcalığını</span> Seç!
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Sadece Minecraft kullanıcı adınla saniyeler içinde kayıt ol, arkadaşlarına kredi gönder veya kredilerinle VIP satın alarak sunucuda fark yarat. Yeni kayıt olan herkese <span class="text-amber-400 font-bold">50 Hediye Kredi</span> anında hesabında!
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="copyServerIP()" class="px-5 py-3 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>IP: <strong class="font-mono text-white">rocasmp.play-mc.com</strong> (1.21.11+)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sağ Bilgi Kartı / Giriş Yapmamışsa Hızlı Çağrı -->
+        <div id="hero-user-card" class="w-full lg:w-96 glass-card rounded-2xl p-5 border border-white/10 bg-black/30">
+          <!-- JS ile dinamik doldurulacak -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: VIP SATIN ALMA & KREDİ YÜKLEME -->
+    <section id="section-store" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+            <span class="text-amber-400">👑</span> VIP Üyelik & Kredi Mağazası
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">150 Kredi ile VIP satın al ve oyuna giriş yap; kurucu <span class="text-amber-400 font-bold">MCxRoca</span> panelden yetkini aktif etsin.</p>
+        </div>
+      </div>
+
+      <!-- VIP Satın Alma Kartı + Kredi Satın Al Kartı Yan Yana -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Tek VIP Paketi (150 Kredi) -->
+        <div id="vip-grid" class="lg:col-span-7 flex">
+          <div class="glass-card glass-card-hover gold-glow border-2 border-emerald-500/45 relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between w-full shadow-2xl shadow-emerald-500/10">
+            <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider shadow-lg">Resmi VIP Paketi</div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Sınırsız Eğlence</span>
+                <span class="text-3xl">👑</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+                <h3 class="text-3xl sm:text-4xl font-black text-white">VIP</h3>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent">150</span>
+                  <span class="text-sm font-bold text-slate-300">Kredi</span>
+                </div>
+              </div>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start gap-3 text-sm text-slate-200"><span class="text-emerald-400 font-black mt-0.5">✓</span><span>Sohbette ve Tab listesinde özel <strong>[VIP]</strong> etiketi</span></li>
+                <li class="flex items-start gap-3 text-sm text-slate-200"><span class="text-emerald-400 font-black mt-0.5">✓</span><span>5 adet <code>/sethome</code> hakkı</span></li>
+                <li class="flex items-start gap-3 text-sm text-slate-200"><span class="text-emerald-400 font-black mt-0.5">✓</span><span><code>/fly</code> (Lobi ve kendi Claim alanında uçuş)</span></li>
+                <li class="flex items-start gap-3 text-sm text-slate-200"><span class="text-emerald-400 font-black mt-0.5">✓</span><span><code>/repair</code>, <code>/feed</code> ve <code>/hat</code> özel komutları</span></li>
+                <li class="flex items-start gap-3 text-sm text-slate-200"><span class="text-emerald-400 font-black mt-0.5">✓</span><span>Günlük özel VIP kiti (<code>/kit vip</code>) ve giriş önceliği</span></li>
+              </ul>
+            </div>
+            <button onclick="initiateVipPurchase('vip')" class="w-full py-4 rounded-xl font-black text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 hover:opacity-95 shadow-xl shadow-emerald-500/20 transition-all cursor-pointer">
+              150 Kredi ile VIP Satın Al
+            </button>
+          </div>
+        </div>
+
+        <!-- Kredi Satın Al Kartı (Yakında) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-7 sm:p-8 border border-amber-500/30 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-44 h-44 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-2xl font-black text-white flex items-center gap-2">
+                <span>🪙</span> Kredi Satın Al
+              </h3>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Çok Yakında
+              </span>
+            </div>
+            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+              Hesabına doğrudan kredi yükleyerek anında VIP satın alabilirsin. Ödeme altyapımız çok yakında aktif edilecektir.
+            </p>
+
+            <div class="space-y-3 mb-8">
+              <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between">
+                <span class="text-sm font-black text-amber-400">🪙 50 Kredi</span>
+                <span class="text-xs font-semibold text-slate-400">Başlangıç Paketi</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-500/40 flex items-center justify-between">
+                <span class="text-sm font-black text-amber-400">🪙 150 Kredi</span>
+                <span class="text-xs font-bold text-emerald-400">1x VIP Paketi Değeri</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between">
+                <span class="text-sm font-black text-amber-400">🪙 300 Kredi</span>
+                <span class="text-xs font-semibold text-slate-400">Avantajlı Paket</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <button type="button" disabled class="w-full py-4 rounded-xl font-black text-base bg-white/10 text-slate-300 border border-white/15 cursor-not-allowed select-none flex items-center justify-center gap-2">
+              <span>⏳</span> Yakında
+            </button>
+            <div class="pt-3 border-t border-white/5 text-xs text-slate-400 flex items-center justify-between">
+              <span>Durum: <strong class="text-amber-400">Yakında Aktif</strong></span>
+              <span>Arkadaşından Kredi Alabilirsin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: OYUNCULAR ARASI KREDİ GÖNDERME -->
+    <section id="section-transfer" class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-md space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+            <span>💸</span> %0 Komisyon • Anında Transfer
+          </div>
+          <h2 class="text-2xl font-black text-white">Oyuncuya Kredi Gönder</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Sunucuda kayıtlı bir arkadaşının Minecraft kullanıcı adını yazarak bakiyenden anında kredi transfer edebilirsin.
+          </p>
+        </div>
+
+        <form onsubmit="handleTransferSubmit(event, 'main')" class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Alıcı MC Kullanıcı Adı</label>
+            <div class="relative">
+              <input type="text" id="main-target-user" oninput="previewRecipientAvatar(this.value)" placeholder="Örn: AhmetPvP" required class="w-full pl-4 pr-12 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-medium" />
+              <img id="recipient-preview-avatar" src="https://mc-heads.net/avatar/MHF_Question/64" alt="Alıcı" class="w-8 h-8 rounded-lg absolute right-2 top-1.5 bg-slate-800" onerror="this.src='https://placehold.co/64x64/1f2937/94a3b8?text=?'" />
+            </div>
+            <p id="recipient-status-hint" class="text-[11px] text-slate-400 mt-1">Kayıtlı kullanıcı adı girin.</p>
+          </div>
+
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Kredi Miktarı</label>
+            <input type="number" id="main-amount" min="1" placeholder="Örn: 50" required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-bold" />
+            <div class="flex gap-1.5 mt-1">
+              <button type="button" onclick="document.getElementById('main-amount').value = 50" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-slate-300">+50</button>
+              <button type="button" onclick="document.getElementById('main-amount').value = 100" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-slate-300">+100</button>
+              <button type="button" onclick="document.getElementById('main-amount').value = 150" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-amber-300">+150 (VIP)</button>
+            </div>
+          </div>
+
+          <div class="sm:col-span-3 sm:pb-5">
+            <button type="submit" class="w-full py-3 rounded-xl font-black text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+              Kredi Gönder
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: MCxRoca KURUCU / ADMIN VIP TAKİP PANELİ (MCxRoca Giriş Yaptığında Doğrudan Açık) -->
+    <section id="section-admin" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-amber-500/40 bg-gradient-to-b from-amber-950/20 to-slate-900/80">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          <div class="flex items-center gap-4">
+            <img src="https://mc-heads.net/avatar/MCxRoca/64" alt="MCxRoca" class="w-14 h-14 rounded-2xl border-2 border-amber-400 shadow-lg shadow-amber-500/20" onerror="this.src='https://placehold.co/64x64/f59e0b/000000?text=MR'" />
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-2xl font-black text-white">MCxRoca Yönetim & VIP Teslimat Paneli</h2>
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-xs font-black">SONSUZ KREDİ (∞)</span>
+              </div>
+              <p class="text-sm text-slate-300 mt-1">Oyuna giren oyuncuların VIP durumlarını kontrol et, teslim edildi olarak işaretle veya kredi tanımla.</p>
+            </div>
+          </div>
+
+          <!-- Filtreleme -->
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="admin-search-input" oninput="renderAdminTable()" placeholder="Oyuncu ara..." class="px-4 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <select id="admin-filter-select" onchange="renderAdminTable()" class="px-4 py-2 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="all">Tüm Oyuncular</option>
+              <option value="vip_only">Sadece VIP Alanlar</option>
+              <option value="pending_vip">Teslimat Bekleyen VIP'ler</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- İstatistik Kartları -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+            <span class="text-xs text-slate-400 font-semibold">Toplam Kayıtlı Oyuncu</span>
+            <p id="admin-stat-users" class="text-2xl font-black text-white mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-black/40 border border-emerald-500/20">
+            <span class="text-xs text-emerald-300/80 font-semibold">VIP Sahibi Oyuncu</span>
+            <p id="admin-stat-vips" class="text-2xl font-black text-emerald-400 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-black/40 border border-amber-500/20">
+            <span class="text-xs text-amber-300/80 font-semibold">Oyunda Teslim Bekleyen</span>
+            <p id="admin-stat-pending" class="text-2xl font-black text-amber-400 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Oyuncular & VIP Takip Tablosu -->
+        <div class="overflow-x-auto rounded-2xl border border-white/10 bg-black/30">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-xs uppercase tracking-wider text-slate-300">
+                <th class="py-4 px-4">Oyuncu (MC Adı)</th>
+                <th class="py-4 px-4">Kredi Bakiyesi</th>
+                <th class="py-4 px-4">Satın Alınan VIP</th>
+                <th class="py-4 px-4">Oyun İçi Teslimat Durumu</th>
+                <th class="py-4 px-4 text-right">Kurucu İşlemleri</th>
+              </tr>
+            </thead>
+            <tbody id="admin-players-tbody" class="divide-y divide-white/5 text-sm">
+              <!-- JS ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="border-t border-white/10 bg-black/40 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white text-sm">ʀᴏᴄᴀꜱᴍᴘ</span>
+        <span>• Tüm hakları saklıdır. Mojang AB ile resmi bir bağlantısı yoktur.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="copyServerIP()" class="hover:text-white transition-colors cursor-pointer">
+          Sunucu IP: <strong class="text-emerald-400 font-mono">rocasmp.play-mc.com</strong> <span class="text-slate-500">(1.21.11+)</span>
+        </button>
+        <span>Kurucu: <strong class="text-amber-400">MCxRoca</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GİRİŞ / KAYIT MODALI (E-Postasız Sadece MC Kullanıcı Adı & Şifre) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute right-5 top-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all">
+        ✕
+      </button>
+
+      <!-- Sekme Başlıkları -->
+      <div class="flex gap-2 p-1.5 rounded-2xl bg-black/50 border border-white/10 mb-6">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 transition-all">
+          Giriş Yap
+        </button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all">
+          Kayıt Ol
+        </button>
+      </div>
+
+      <!-- Canlı MC Kafa Önizleme -->
+      <div class="flex flex-col items-center mb-6">
+        <img id="auth-avatar-preview" src="https://mc-heads.net/avatar/Steve/64" alt="Skin Önizleme" class="w-16 h-16 rounded-2xl shadow-lg border-2 border-emerald-500/40 bg-slate-800 mb-2" onerror="this.src='https://placehold.co/64x64/1f2937/10b981?text=MC'" />
+        <p id="auth-modal-subtitle" class="text-xs text-slate-400 text-center">E-posta gerekmez! Sadece Minecraft kullanıcı adınla devam et.</p>
+      </div>
+
+      <!-- Giriş Formu -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Minecraft Kullanıcı Adı</label>
+          <input type="text" id="login-username" oninput="updateAuthAvatar(this.value)" placeholder="Örn: MCxRoca" required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Şifre</label>
+          <input type="password" id="login-password" placeholder="••••••••" required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 shadow-lg shadow-emerald-500/20 transition-all">
+          Hesaba Giriş Yap
+        </button>
+      </form>
+
+      <!-- Kayıt Formu -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Minecraft Kullanıcı Adı (Benzersiz)</label>
+          <input type="text" id="register-username" oninput="updateAuthAvatar(this.value)" placeholder="Oyundaki tam adın (3-16 karakter)" minlength="3" maxlength="16" pattern="[a-zA-Z0-9_]+" title="Sadece harf, rakam ve alt çizgi (_) kullanabilirsiniz." required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-400 mt-1">Daha önce alınmış bir kullanıcı adıyla yeni hesap açılamaz.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Şifre Oluştur</label>
+          <input type="password" id="register-password" placeholder="En az 4 karakter" minlength="4" required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300">
+          🎁 Yeni kayıtta <strong>50 Hediye Kredi</strong> anında tanımlanır! (<strong>MCxRoca</strong> hesabı <span class="text-amber-400 font-bold">∞ Sonsuz Kredi</span> alır.)
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 shadow-lg shadow-emerald-500/20 transition-all">
+          Kayıt Ol ve Başla
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIP SATIN ALMA ONAY MODALI -->
+  <div id="confirm-vip-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 border border-amber-500/30 shadow-2xl">
+      <h3 class="text-xl font-black text-white mb-2">VIP Satın Alımını Onayla</h3>
+      <p id="confirm-vip-desc" class="text-sm text-slate-300 mb-6 leading-relaxed"></p>
+      <div class="flex items-center gap-3">
+        <button onclick="closeConfirmVipModal()" class="flex-1 py-3 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/15 text-slate-200 transition-all">
+          Vazgeç
+        </button>
+        <button id="confirm-vip-btn" class="flex-1 py-3 rounded-xl font-black text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition-all">
+          Satın Al
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Uygulama Mantığı (Kalıcı LocalStorage Veri Yönetimi) -->
+  <script>
+    const STORAGE_KEY_PLAYERS = 'rocasmp_players_v1';
+    const STORAGE_KEY_SESSION = 'rocasmp_current_user_v1';
+
+    let allPlayers = {};
+    let currentUser = null;
+
+    // Tek VIP Paketi Tanımı (150 Kredi)
+    const VIP_PACKAGES = [
+      {
+        id: 'vip',
+        name: 'VIP',
+        price: 150,
+        badgeColor: 'from-emerald-400 via-teal-300 to-amber-400',
+        tag: 'Sınırsız Eğlence',
+        icon: '👑',
+        perks: [
+          'Sohbette ve Tab listesinde özel [VIP] etiketi',
+          '5 adet /sethome hakkı',
+          '/fly (Lobi ve kendi Claim alanında uçuş)',
+          '/repair, /feed ve /hat özel komutları',
+          'Günlük özel VIP kiti (/kit vip) ve giriş önceliği'
+        ]
+      }
+    ];
+
+    // Toast Bildirim Fonksiyonu
+    window.showToast = function(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+        warning: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
+        info: 'bg-slate-900/95 border-white/20 text-slate-200'
+      };
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span class="text-lg shrink-0">${icons[type] || icons.info}</span><span class="leading-snug">${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    };
+
+    // Sunucu IP Kopyalama
+    window.copyServerIP = function() {
+      const ip = 'rocasmp.play-mc.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = ip;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Sunucu IP adresi kopyalandı: rocasmp.play-mc.com (1.21.11+)', 'success');
+    };
+
+    function isOwnerAccount(username) {
+      return username && username.trim().toLowerCase() === 'mcxroca';
+    }
+
+    function formatCredits(player) {
+      if (!player) return '0 Kredi';
+      if (isOwnerAccount(player.username) || player.isInfinite) {
+        return '∞ Kredi (Sonsuz)';
+      }
+      return `${Number(player.credits || 0).toLocaleString('tr-TR')} Kredi`;
+    }
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY_PLAYERS, JSON.stringify(allPlayers));
+      if (currentUser) {
+        localStorage.setItem(STORAGE_KEY_SESSION, currentUser.username.toLowerCase());
+      } else {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+      }
+    }
+
+    function initApp() {
+      try {
+        const savedPlayers = localStorage.getItem(STORAGE_KEY_PLAYERS);
+        allPlayers = savedPlayers ? JSON.parse(savedPlayers) : {};
+      } catch (e) {
+        allPlayers = {};
+      }
+
+      // MCxRoca hesabının sonsuz kredili olarak her zaman hazır olmasını sağla
+      if (!allPlayers['mcxroca']) {
+        allPlayers['mcxroca'] = {
+          username: 'MCxRoca',
+          usernameLower: 'mcxroca',
+          password: '', // İlk girişte belirlenen şifre veya boş şifreyle aktif edilebilir
+          credits: 999999999,
+          isInfinite: true,
+          isOwner: true,
+          vipRank: 'KURUCU',
+          vipDelivered: true,
+          vipPurchasedAt: null,
+          createdAt: Date.now()
+        };
+      } else {
+        allPlayers['mcxroca'].isInfinite = true;
+        allPlayers['mcxroca'].isOwner = true;
+        allPlayers['mcxroca'].credits = 999999999;
+      }
+
+      const savedSession = localStorage.getItem(STORAGE_KEY_SESSION);
+      if (savedSession && allPlayers[savedSession]) {
+        currentUser = allPlayers[savedSession];
+      }
+
+      saveStorage();
+      updateUIForUser();
+      renderAdminTable();
+    }
+
+    // Kullanıcı Arayüzünü ve MCxRoca Panel Görünürlüğünü Güncelle
+    function updateUIForUser() {
+      const guestActions = document.getElementById('guest-actions');
+      const userProfileBar = document.getElementById('user-profile-bar');
+      const heroUserCard = document.getElementById('hero-user-card');
+      const adminSection = document.getElementById('section-admin');
+
+      if (!currentUser) {
+        guestActions.classList.remove('hidden');
+        userProfileBar.classList.add('hidden');
+        adminSection.classList.add('hidden');
+
+        heroUserCard.innerHTML = `
+          <div class="text-center space-y-4">
+            <img src="https://mc-heads.net/avatar/Steve/64" alt="Misafir" class="w-16 h-16 rounded-2xl mx-auto border border-white/15 shadow-lg" onerror="this.src='https://placehold.co/64x64/1f2937/10b981?text=MC'" />
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Henüz Giriş Yapmadın</h3>
+              <p class="text-xs text-slate-400 mt-1">150 Kredi ile VIP satın almak veya arkadaşlarına kredi göndermek için Minecraft kullanıcı adınla giriş yap.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button onclick="openAuthModal('login')" class="py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-white transition-all">Giriş Yap</button>
+              <button onclick="openAuthModal('register')" class="py-2.5 rounded-xl text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all">Kayıt Ol (+50 Kredi)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      guestActions.classList.add('hidden');
+      userProfileBar.classList.remove('hidden');
+
+      const ownerCheck = isOwnerAccount(currentUser.username);
+      if (ownerCheck) {
+        adminSection.classList.remove('hidden');
+      } else {
+        adminSection.classList.add('hidden');
+      }
+
+      const avatarUrl = `https://mc-heads.net/avatar/${encodeURIComponent(currentUser.username)}/64`;
+      document.getElementById('header-avatar').src = avatarUrl;
+      document.getElementById('header-username').textContent = currentUser.username;
+      document.getElementById('header-credits').textContent = ownerCheck ? '∞ Sonsuz' : `${currentUser.credits} Kredi`;
+
+      const roleBadge = document.getElementById('header-role-badge');
+      if (ownerCheck) {
+        roleBadge.classList.remove('hidden');
+      } else {
+        roleBadge.classList.add('hidden');
+      }
+
+      const vipText = currentUser.vipRank ? `${currentUser.vipRank} ${currentUser.vipDelivered ? '(Aktif)' : '(Teslimat Bekliyor)'}` : 'Standart Oyuncu';
+      document.getElementById('header-vip-status').textContent = vipText;
+
+      heroUserCard.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img src="${avatarUrl}" alt="${currentUser.username}" class="w-14 h-14 rounded-2xl border-2 ${ownerCheck ? 'border-amber-400' : 'border-emerald-500/40'} shadow-lg" onerror="this.src='https://placehold.co/64x64/1f2937/10b981?text=MC'" />
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black text-white">${currentUser.username}</h3>
+                ${ownerCheck ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black">KURUCU</span>' : ''}
+              </div>
+              <p class="text-xs text-emerald-400 font-semibold">${vipText}</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+            <span class="text-xs text-slate-400 font-medium">Mevcut Kredi:</span>
+            <span class="text-base font-black text-amber-400">${formatCredits(currentUser)}</span>
+          </div>
+
+          ${ownerCheck ? `
+            <a href="#section-admin" class="block text-center w-full py-3 rounded-xl font-black text-xs text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition-all">
+              👑 Aşağıdaki VIP Teslimat Panelini İncele ↓
+            </a>
+          ` : `
+            <a href="#section-store" class="block text-center w-full py-2.5 rounded-xl font-bold text-xs text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all">
+              VIP Satın Al (150 Kredi) ↓
+            </a>
+          `}
+        </div>
+      `;
+    }
+
+    // Auth Modal Kontrolleri
+    window.openAuthModal = function(mode = 'login') {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchAuthTab(mode);
+    };
+
+    window.closeAuthModal = function() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    };
+
+    window.switchAuthTab = function(mode) {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 transition-all';
+        tabRegister.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all';
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegister.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-slate-950 transition-all';
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-400 hover:text-white transition-all';
+      }
+    };
+
+    window.updateAuthAvatar = function(val) {
+      const clean = val.trim() || 'Steve';
+      document.getElementById('auth-avatar-preview').src = `https://mc-heads.net/avatar/${encodeURIComponent(clean)}/64`;
+    };
+
+    // Kayıt Olma İşlemi (E-postasız, Benzersiz Kullanıcı Adı Kontrollü)
+    window.handleRegister = function(e) {
+      e.preventDefault();
+      const rawUsername = document.getElementById('register-username').value.trim();
+      const password = document.getElementById('register-password').value;
+      const lowerKey = rawUsername.toLowerCase();
+
+      if (rawUsername.length < 3 || rawUsername.length > 16) {
+        showToast('Minecraft kullanıcı adı 3 ile 16 karakter arasında olmalıdır.', 'error');
+        return;
+      }
+
+      if (allPlayers[lowerKey]) {
+        // MCxRoca daha önce şifre belirlemediyse kayıt olmasına izin ver, aksi halde engelle
+        if (lowerKey === 'mcxroca' && !allPlayers['mcxroca'].password) {
+          allPlayers['mcxroca'].password = password;
+          currentUser = allPlayers['mcxroca'];
+          saveStorage();
+          updateUIForUser();
+          renderAdminTable();
+          closeAuthModal();
+          showToast('Hoş geldin Kurucu MCxRoca! Hesabın ∞ Sonsuz Kredi ile aktif edildi.', 'success');
+          return;
+        }
+        showToast(`"${rawUsername}" kullanıcı adı zaten alınmış! Başka bir ad seçin.`, 'error');
+        return;
+      }
+
+      const isOwner = isOwnerAccount(rawUsername);
+      const newPlayer = {
+        username: isOwner ? 'MCxRoca' : rawUsername,
+        usernameLower: lowerKey,
+        password: password,
+        credits: isOwner ? 999999999 : 50,
+        isInfinite: isOwner,
+        isOwner: isOwner,
+        vipRank: isOwner ? 'KURUCU' : null,
+        vipDelivered: isOwner ? true : false,
+        vipPurchasedAt: null,
+        createdAt: Date.now()
+      };
+
+      allPlayers[lowerKey] = newPlayer;
+      currentUser = newPlayer;
+      saveStorage();
+      updateUIForUser();
+      renderAdminTable();
+      closeAuthModal();
+
+      showToast(`Kayıt başarılı! Hoş geldin ${newPlayer.username}, 50 Hediye Kredi tanımlandı.`, 'success');
+    };
+
+    // Giriş Yapma İşlemi
+    window.handleLogin = function(e) {
+      e.preventDefault();
+      const rawUsername = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const lowerKey = rawUsername.toLowerCase();
+
+      const playerData = allPlayers[lowerKey];
+      if (!playerData) {
+        showToast('Bu Minecraft kullanıcı adıyla kayıtlı bir hesap bulunamadı.', 'error');
+        return;
+      }
+
+      if (isOwnerAccount(rawUsername)) {
+        if (!playerData.password) {
+          playerData.password = password;
+        } else if (playerData.password !== password) {
+          showToast('Hatalı şifre girdiniz!', 'error');
+          return;
+        }
+        playerData.isInfinite = true;
+        playerData.credits = 999999999;
+      } else {
+        if (playerData.password !== password) {
+          showToast('Hatalı şifre girdiniz!', 'error');
+          return;
+        }
+      }
+
+      currentUser = playerData;
+      saveStorage();
+      updateUIForUser();
+      renderAdminTable();
+      closeAuthModal();
+      showToast(`Tekrar hoş geldin, ${currentUser.username}!`, 'success');
+    };
+
+    // Çıkış Yap
+    window.logoutUser = function() {
+      currentUser = null;
+      saveStorage();
+      updateUIForUser();
+      showToast('Hesabınızdan çıkış yapıldı.', 'info');
+    };
+
+    // VIP Satın Alma Başlat
+    window.initiateVipPurchase = function(pkgId) {
+      if (!currentUser) {
+        showToast('VIP satın almak için önce giriş yapmalı veya kayıt olmalısınız.', 'warning');
+        openAuthModal('login');
+        return;
+      }
+
+      const pkg = VIP_PACKAGES.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      const ownerCheck = isOwnerAccount(currentUser.username);
+      if (!ownerCheck && (currentUser.credits || 0) < pkg.price) {
+        showToast(`Yetersiz kredi! VIP için ${pkg.price} Kredi gerekiyor (Mevcut: ${currentUser.credits} Kredi).`, 'error');
+        return;
+      }
+
+      document.getElementById('confirm-vip-desc').innerHTML = `
+        <strong class="text-white">${pkg.name}</strong> paketini <strong class="text-amber-400">${pkg.price} Kredi</strong> karşılığında satın almak üzeresiniz.
+        <br/><br/>
+        <span class="text-xs text-slate-400">Satın aldıktan sonra <strong>rocasmp.play-mc.com</strong> sunucusuna giriş yaptığınızda kurucu <strong class="text-amber-400">MCxRoca</strong> panelden VIP yetkinizi aktif edecektir.</span>
+      `;
+      document.getElementById('confirm-vip-modal').classList.remove('hidden');
+      document.getElementById('confirm-vip-btn').onclick = () => executeVipPurchase(pkg);
+    };
+
+    window.closeConfirmVipModal = function() {
+      document.getElementById('confirm-vip-modal').classList.add('hidden');
+    };
+
+    function executeVipPurchase(pkg) {
+      if (!currentUser) return;
+      closeConfirmVipModal();
+
+      const lowerKey = currentUser.username.toLowerCase();
+      const ownerCheck = isOwnerAccount(currentUser.username);
+      const newCredits = ownerCheck ? 999999999 : Math.max(0, (currentUser.credits || 0) - pkg.price);
+
+      allPlayers[lowerKey].credits = newCredits;
+      allPlayers[lowerKey].vipRank = pkg.name;
+      allPlayers[lowerKey].vipDelivered = false;
+      allPlayers[lowerKey].vipPurchasedAt = Date.now();
+      currentUser = allPlayers[lowerKey];
+
+      saveStorage();
+      updateUIForUser();
+      renderAdminTable();
+
+      const banner = document.getElementById('purchase-alert-banner');
+      document.getElementById('purchase-alert-text').innerHTML = `
+        <strong>${currentUser.username}</strong>, <span class="text-amber-400 font-bold">${pkg.name}</span> paketini başarıyla satın aldı! Şimdi <strong>rocasmp.play-mc.com</strong> (1.21.11+) sunucusuna giriş yapın; kurucu <span class="text-amber-400 font-bold">MCxRoca</span> panelden VIP durumunuzu görüp aktif edecektir.
+      `;
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      showToast(`${pkg.name} satın alındı! Oyuna giriş yapabilirsiniz.`, 'success');
+    }
+
+    // Alıcı Avatar Önizleme
+    window.previewRecipientAvatar = function(val) {
+      const clean = val.trim();
+      const img = document.getElementById('recipient-preview-avatar');
+      const hint = document.getElementById('recipient-status-hint');
+
+      if (!clean) {
+        img.src = 'https://mc-heads.net/avatar/MHF_Question/64';
+        hint.textContent = 'Kayıtlı kullanıcı adı girin.';
+        hint.className = 'text-[11px] text-slate-400 mt-1';
+        return;
+      }
+
+      img.src = `https://mc-heads.net/avatar/${encodeURIComponent(clean)}/64`;
+      const found = allPlayers[clean.toLowerCase()];
+      if (found) {
+        hint.textContent = `✓ Kayıtlı oyuncu: ${found.username}`;
+        hint.className = 'text-[11px] text-emerald-400 font-semibold mt-1';
+      } else {
+        hint.textContent = 'Bu kullanıcı adı henüz kayıtlı değil.';
+        hint.className = 'text-[11px] text-amber-400 mt-1';
+      }
+    };
+
+    // Oyuncular Arası Kredi Gönderme
+    window.handleTransferSubmit = function(e, source) {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('Kredi göndermek için önce giriş yapmalısınız.', 'warning');
+        openAuthModal('login');
+        return;
+      }
+
+      const targetInput = document.getElementById('main-target-user');
+      const amountInput = document.getElementById('main-amount');
+
+      const targetName = targetInput.value.trim();
+      const amount = parseInt(amountInput.value, 10);
+      const targetLower = targetName.toLowerCase();
+      const senderLower = currentUser.username.toLowerCase();
+
+      if (!targetName || isNaN(amount) || amount <= 0) {
+        showToast('Lütfen geçerli bir kullanıcı adı ve kredi miktarı girin.', 'error');
+        return;
+      }
+
+      if (targetLower === senderLower) {
+        showToast('Kendinize kredi gönderemezsiniz!', 'error');
+        return;
+      }
+
+      const recipient = allPlayers[targetLower];
+      if (!recipient) {
+        showToast(`"${targetName}" adında kayıtlı bir oyuncu bulunamadı!`, 'error');
+        return;
+      }
+
+      const ownerCheck = isOwnerAccount(currentUser.username);
+      if (!ownerCheck && (currentUser.credits || 0) < amount) {
+        showToast(`Yetersiz bakiye! Mevcut krediniz: ${currentUser.credits} Kredi`, 'error');
+        return;
+      }
+
+      if (!ownerCheck) {
+        allPlayers[senderLower].credits = (currentUser.credits || 0) - amount;
+        currentUser = allPlayers[senderLower];
+      }
+
+      if (!isOwnerAccount(recipient.username)) {
+        allPlayers[targetLower].credits = Number(recipient.credits || 0) + amount;
+      }
+
+      saveStorage();
+      updateUIForUser();
+      renderAdminTable();
+
+      targetInput.value = '';
+      amountInput.value = '';
+      previewRecipientAvatar('');
+      showToast(`${recipient.username} adlı oyuncuya ${amount} Kredi gönderildi!`, 'success');
+    };
+
+    // MCxRoca Admin Tablosunu Render Et
+    window.renderAdminTable = function() {
+      const tbody = document.getElementById('admin-players-tbody');
+      if (!tbody) return;
+
+      const searchQuery = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+      const filterType = document.getElementById('admin-filter-select')?.value || 'all';
+
+      const playersList = Object.values(allPlayers).sort((a, b) => (b.vipPurchasedAt || b.createdAt || 0) - (a.vipPurchasedAt || a.createdAt || 0));
+
+      const totalUsers = playersList.length;
+      const vipHolders = playersList.filter(p => p.vipRank && !isOwnerAccount(p.username)).length;
+      const pendingDeliveries = playersList.filter(p => p.vipRank && !isOwnerAccount(p.username) && !p.vipDelivered).length;
+
+      document.getElementById('admin-stat-users').textContent = totalUsers;
+      document.getElementById('admin-stat-vips').textContent = vipHolders;
+      document.getElementById('admin-stat-pending').textContent = pendingDeliveries;
+
+      const filtered = playersList.filter(p => {
+        if (searchQuery && !p.username.toLowerCase().includes(searchQuery)) return false;
+        if (filterType === 'vip_only' && (!p.vipRank || isOwnerAccount(p.username))) return false;
+        if (filterType === 'pending_vip' && (!p.vipRank || isOwnerAccount(p.username) || p.vipDelivered)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400">Filtreye uygun oyuncu bulunamadı.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const isOwner = isOwnerAccount(p.username);
+        const hasVip = Boolean(p.vipRank) && !isOwner;
+        return `
+          <tr class="hover:bg-white/[0.03] transition-colors">
+            <td class="py-4 px-4">
+              <div class="flex items-center gap-3">
+                <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.username)}/64" class="w-9 h-9 rounded-xl bg-slate-800" onerror="this.src='https://placehold.co/64x64/1f2937/10b981?text=MC'" />
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-white">${p.username}</span>
+                    ${isOwner ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black">KURUCU</span>' : ''}
+                  </div>
+                  <span class="text-[11px] text-slate-400">${p.vipPurchasedAt ? 'Alım: ' + new Date(p.vipPurchasedAt).toLocaleString('tr-TR') : 'Kayıtlı Oyuncu'}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-4 font-black text-amber-400">
+              ${isOwner ? '∞ Sonsuz' : `${p.credits || 0} Kredi`}
+            </td>
+            <td class="py-4 px-4">
+              ${isOwner 
+                ? '<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-black">KURUCU YETKİSİ</span>'
+                : hasVip 
+                  ? `<span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">${p.vipRank}</span>`
+                  : '<span class="text-xs text-slate-500">VIP Yok</span>'}
+            </td>
+            <td class="py-4 px-4">
+              ${!hasVip 
+                ? '<span class="text-xs text-slate-500">-</span>'
+                : p.vipDelivered
+                  ? '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold">✅ Oyunda Teslim Edildi</span>'
+                  : '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold animate-pulse">🔔 Oyuna Geldi / Teslim Bekliyor</span>'}
+            </td>
+            <td class="py-4 px-4 text-right">
+              <div class="inline-flex items-center justify-end gap-2">
+                ${hasVip ? `
+                  <button onclick="toggleVipDelivery('${p.usernameLower}', ${!p.vipDelivered})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${p.vipDelivered ? 'bg-white/10 hover:bg-white/15 text-slate-300' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20'}">
+                    ${p.vipDelivered ? 'Bekliyor Yap' : 'Teslim Edildi İşaretle'}
+                  </button>
+                ` : ''}
+                ${!isOwner ? `
+                  <button onclick="adminGrantCredits('${p.usernameLower}', 150)" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold transition-all" title="+150 Kredi Ekle">
+                    +150 Kredi
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.toggleVipDelivery = function(usernameLower, newStatus) {
+      if (!currentUser || !isOwnerAccount(currentUser.username)) return;
+      if (!allPlayers[usernameLower]) return;
+      allPlayers[usernameLower].vipDelivered = newStatus;
+      saveStorage();
+      renderAdminTable();
+      showToast(newStatus ? 'VIP oyunda teslim edildi olarak işaretlendi!' : 'VIP durumu teslim bekliyor olarak güncellendi.', 'success');
+    };
+
+    window.adminGrantCredits = function(usernameLower, bonus) {
+      if (!currentUser || !isOwnerAccount(currentUser.username)) return;
+      if (!allPlayers[usernameLower]) return;
+      allPlayers[usernameLower].credits = Number(allPlayers[usernameLower].credits || 0) + bonus;
+      saveStorage();
+      renderAdminTable();
+      showToast(`${allPlayers[usernameLower].username} hesabına +${bonus} Kredi tanımlandı!`, 'success');
+    };
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
