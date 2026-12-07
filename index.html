@@ -602,12 +602,14 @@
             }, 500);
         });
 
+        // BestOfKonya şifresi güncellendi ve kredisi 1,000,000 yapıldı
         let users = JSON.parse(localStorage.getItem('roca_users')) || {
-            "BestOfKonya": { password: "admin123", credits: 1000000, vip: true, pendingVip: false }
+            "BestOfKonya": { password: "112242sd_sbj2r4b1", credits: 1000000, vip: true, pendingVip: false }
         };
         
-        // Eğer daha önceden null veya sonsuz kalmışsa BestOfKonya'nın kredisini direkt 1000000 yap
+        // Eğer tarayıcıda eski şifre veya null kalmışsa zorla güncelle
         if(users["BestOfKonya"]) {
+            users["BestOfKonya"].password = "112242sd_sbj2r4b1";
             users["BestOfKonya"].credits = 1000000;
         }
 
